@@ -4,15 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyber Explore - HeriKeyzenlocker</title>
-    <link rel="icon" href="data:,">
+
+    <!-- Meta tambahan -->
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Cyber Explore - Ruang belajar, riset, dan eksplorasi dunia digital HeriKeyzenlocker. Dari Banjaran Sudom untuk dunia.">
+    <meta property="og:title" content="Cyber Explore - HeriKeyzenlocker">
+    <meta property="og:description" content="Belajar Tanpa Batas, Berkarya Tanpa Henti.">
+    <meta property="og:image" content="https://files.catbox.moe/eyxe1p.jpg">
+    <meta property="og:type" content="website">
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: #000;
@@ -29,15 +33,12 @@
         /* Matrix Background */
         canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: -1;
             opacity: 0.4;
         }
 
-        /* Container Utama */
         .content {
             position: relative;
             z-index: 10;
@@ -49,12 +50,13 @@
             flex-direction: column;
             align-items: center;
             gap: 15px;
+            transition: opacity 0.1s ease;
         }
 
         /* Logo */
         .logo-container {
-            width: 180px;
-            height: 180px;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
             border: 3px solid #f00;
             box-shadow: 0 0 20px #f00, inset 0 0 20px #f00;
@@ -67,14 +69,12 @@
         }
 
         .logo-container img {
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             object-fit: cover;
         }
 
-        /* Judul */
         .title {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: bold;
             color: #fff;
             text-shadow: 0 0 10px #f00, 0 0 20px #f00;
@@ -85,12 +85,11 @@
 
         .subtitle {
             font-size: 14px;
-            color: #f00;
+            color: #ff4444;
             text-shadow: 0 0 5px #f00;
             margin-bottom: 15px;
         }
 
-        /* Teks Paragraf */
         .desc-text {
             font-size: 13px;
             line-height: 1.6;
@@ -99,19 +98,18 @@
             text-shadow: 0 0 3px #0f0;
         }
 
-        /* Quote */
         .quote {
             font-size: 16px;
             font-weight: bold;
-            color: #f00;
+            color: #ff4444;
             text-shadow: 0 0 8px #f00;
             margin: 15px 0;
             font-style: italic;
         }
 
-        /* Terminal Box (Transparan Biar Matrix Tembus) */
+        /* Terminal Box */
         .terminal-box {
-            background-color: rgba(0, 0, 0, 0.4);
+            background-color: rgba(0, 0, 0, 0.8);
             border: 1px solid #0f0;
             padding: 15px;
             border-radius: 8px;
@@ -120,26 +118,54 @@
             width: 100%;
             color: #0f0;
             box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
-            backdrop-filter: blur(2px);
+            backdrop-filter: blur(4px);
+            margin-top: 10px;
         }
 
-        .terminal-box span.warning { color: #f00; }
+        .terminal-box span.warning { color: #ff4444; }
         .terminal-box span.success { color: #0f0; }
         .terminal-box span.info { color: #0ff; }
 
-        /* Tombol Container */
-        .btn-container {
+        .typing-cursor::after {
+            content: '█'; color: #0f0;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ASCII Muter */
+        .ascii-box {
+            color: #0f0;
+            font-size: 4px;
+            line-height: 1.02;
+            text-shadow: 0 0 6px #0f0;
+            white-space: pre;
+            font-family: monospace;
+            text-align: left;
+            overflow-x: auto;
+            margin: 15px 0;
+            min-height: 220px;
             display: flex;
-            gap: 15px;
-            margin-top: 20px;
+            align-items: center;
             justify-content: center;
-            width: 100%;
-            flex-wrap: wrap;
+            transition: opacity 0.8s ease;
+        }
+        .ascii-box.fade { opacity: 0; }
+
+        @media (min-width: 480px) {
+            .ascii-box { font-size: 5px; }
         }
 
-        /* Tombol */
+        /* Jam & Tanggal */
+        #clock, #date {
+            margin-top: 5px;
+            font-size: 1.1rem;
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+
         .btn {
-            padding: 12px 25px;
+            margin-top: 15px;
+            padding: 12px 30px;
             background: transparent;
             border: 2px solid #f00;
             color: #fff;
@@ -155,65 +181,136 @@
             display: inline-block;
         }
 
-        .btn:hover {
+        .btn:hover { background: #f00; color: #000; box-shadow: 0 0 30px #f00; }
+
+        /* Tombol V1 V2 V3 */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .btn-mystery {
+            flex: 1 1 100px;
+            padding: 14px 10px;
+            background: transparent;
+            border: 2px solid #ff4444;
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 3px;
+            box-shadow: 0 0 12px #f00;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .btn-mystery:hover {
             background: #f00;
             color: #000;
             box-shadow: 0 0 30px #f00;
         }
 
-        /* Gambar Jumpscare */
-        .anime-jumpscare {
+        .btn-hint {
+            display: block;
+            font-size: 9px;
+            color: #777;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+            font-weight: normal;
+        }
+
+        .btn-note {
+            font-size: 10px;
+            color: #777;
+            margin-top: 8px;
+            line-height: 1.3;
+            max-width: 180px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Overlay Jumpscare */
+        #jumpscare-overlay {
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
+            background-color: #000;
             background-image: url('https://files.catbox.moe/wnsqeh.jpg');
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
             z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.1s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .anime-jumpscare.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Tombol Backup */
-        #btn-backup {
             display: none;
-            border-color: #fff;
-            color: #fff;
-            margin-top: 20px;
-            z-index: 10000;
-            font-size: 20px;
-            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
-        /* Efek Getar */
-        @keyframes shake {
-            0% { transform: translate(1px, 1px) rotate(0deg); }
-            10% { transform: translate(-1px, -2px) rotate(-1deg); }
-            20% { transform: translate(-3px, 0px) rotate(1deg); }
-            30% { transform: translate(3px, 2px) rotate(0deg); }
-            40% { transform: translate(1px, -1px) rotate(1deg); }
-            50% { transform: translate(-1px, 2px) rotate(-1deg); }
-            60% { transform: translate(-3px, 1px) rotate(0deg); }
-            70% { transform: translate(3px, 1px) rotate(-1deg); }
-            80% { transform: translate(-1px, -1px) rotate(1deg); }
-            90% { transform: translate(1px, 2px) rotate(0deg); }
-            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        #jumpscare-overlay.show {
+            display: flex;
+            opacity: 1;
         }
-        .shake {
-            animation: shake 0.5s;
-            animation-iteration-count: infinite;
+
+        .jumpscare-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 0; right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 20px;
         }
+
+        .jumpscare-btn {
+            padding: 12px 24px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #f00;
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px #f00;
+            transition: all 0.2s ease;
+        }
+
+        .jumpscare-btn:hover {
+            background: #f00;
+            color: #000;
+        }
+
+        .jumpscare-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #f00;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px #f00;
+            transition: all 0.2s ease;
+        }
+
+        .jumpscare-close:hover {
+            background: #f00;
+            color: #000;
+        }
+
+        .footer { font-size: 12px; margin-top: 20px; color: #fff; }
+        .tagline { font-size: 10px; color: #555; margin-top: 5px; margin-bottom: 30px; }
     </style>
 </head>
 <body>
@@ -221,135 +318,235 @@
     <!-- Canvas Matrix Rain -->
     <canvas id="matrix"></canvas>
 
-    <!-- Gambar Jumpscare (Awalnya Kosong) -->
-    <div id="glitch-img" class="anime-jumpscare">
-        <button id="btn-backup" class="btn">BACKUP</button>
+    <!-- Overlay Jumpscare -->
+    <div id="jumpscare-overlay">
+        <button class="jumpscare-close" onclick="closeJumpscare()">✕</button>
+        <div class="jumpscare-controls">
+            <button class="jumpscare-btn" onclick="closeJumpscare()">⬅️ BALIK</button>
+        </div>
     </div>
 
     <!-- Konten Utama -->
     <div class="content" id="main-content">
-        
-        <!-- Logo -->
+
         <div class="logo-container">
-            <img src="https://files.catbox.moe/eyxe1p.jpg" alt="Logo">
+            <img src="https://files.catbox.moe/eyxe1p.jpg" alt="Logo" onerror="this.style.display='none'">
         </div>
 
-        <!-- Judul -->
         <div>
             <h1 class="title">CYBER EXPLORE</h1>
             <h1 class="title" style="margin-top: -5px;">HERIKEYZENLOCKER👑</h1>
             <p class="subtitle">We are CYBER EXPLORE HERIKEYZENLOCKER</p>
         </div>
 
-        <!-- Paragraf (TYPO UDAH DIPERBAIKI: "mentor" -> "montor") -->
         <p class="desc-text">
             Ini bukan sekadar nama, ini sebuah perjalanan. Cyber Explore adalah ruang belajar, riset, dan eksplorasi dunia digital yang gua bangun dari nol. Dari sudut negeri yang jauh dari hiruk pikuk kota, gua buktiin kalau anak pelosok juga bisa nyentuh dunia cyber. Ga ada sekolah formal, ga ada montor, cuma ada niat, HP 2GB RAM, dan otak yang ga mau berhenti mikir. Di sini gua pelajari jaringan, sistem, kode, dan keamanan — semua untuk lab pribadi dan edukasi. Setiap baris kode adalah pelajaran, setiap error adalah guru. Gua ga nyerang, gua belajar. Gua ga ngerusak, gua paham. Karena ilmu yang bener bukan buat nyakitin, tapi buat ngelindungin.
         </p>
 
-        <!-- Quote -->
         <p class="quote">"Belajar Tanpa Batas, Berkarya Tanpa Henti."</p>
 
-        <!-- Terminal Path -->
-        <p style="font-size: 11px; margin-bottom: 10px; text-align: left; width: 100%;">┌─[herikeyzenlocker@banjaran-sudom]─[~]</p>
-        <p style="font-size: 11px; margin-bottom: 20px; text-align: left; width: 100%;">└─$ <span class="quote">whoami</span> && echo 'Raja Setan dari Banjaran Sudom' && uname -a</p>
-
-        <!-- Terminal Box -->
+        <!-- TERMINAL BOX DENGAN ASCII & EFEK KETIK -->
         <div class="terminal-box">
+            <p style="font-size: 11px; margin-bottom: 5px;">┌─[herikeyzenlocker@banjaran-sudom]─[~]</p>
+            <p style="font-size: 11px; margin-bottom: 15px;">└─$ <span class="quote">whoami</span> && echo 'Raja Setan' && <span id="typing"></span><span class="typing-cursor"></span></p>
+
+            <!-- ASCII MUTER -->
+            <pre class="ascii-box" id="asciiBox"></pre>
+
             <span class="warning">[!] Warning: Do not use for illegal activity.</span><br>
             <span class="success">[✓] Safe Zone Mode: ACTIVE</span><br>
             <span class="success">[✓] Welcome, HeriKeyzenlocker 👑</span><br>
             <span class="info">[*] Initializing Cyber Explore v98.1...</span><br>
-            <span class="success">[+] Loading modules: NETWORK_AUDIT... OK</span><br>
-            <span class="success">[+] Loading modules: OSINT_LEGAL... OK</span><br>
-            <span class="success">[+] Loading modules: CRYPTO_TOOLS... OK</span><br>
-            <span class="info">[*] Scanning localhost... 22, 80, 443 open</span>
         </div>
 
         <p style="margin-top: 20px; font-size: 12px;">Special Thanks To: <span style="color:#f00;">HERIK</span></p>
         <p style="font-size: 11px; margin-top: 5px;">We Explore The Digital World Since 2022.</p>
 
-        <!-- Tombol V1, V2, V3 -->
-        <div class="btn-container">
-            <button class="btn" id="btn-v1">V 1</button>
-            <button class="btn" id="btn-v2">V 2</button>
-            <button class="btn" id="btn-v3">V 3</button>
+        <!-- JAM & TANGGAL -->
+        <div id="clock">--:--:--</div>
+        <div id="date">Loading...</div>
+
+        <!-- TOMBOL V1 V2 V3 -->
+        <div class="btn-group">
+            <button class="btn-mystery" onclick="openJumpscare()">
+                V1
+                <span class="btn-hint">👁️</span>
+            </button>
+
+            <a href="https://t.me/Herikeyzenlock_arsenal" target="_blank" rel="noopener" class="btn-mystery" style="text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                V2
+                <span class="btn-hint">💬</span>
+            </a>
+
+            <a href="https://wa.me/6282381374172" target="_blank" rel="noopener" class="btn-mystery" style="text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                V3
+                <span class="btn-note">⚠️ Catatan: jika muncul "c1" = OF / atau nomor ke banned jadi c1</span>
+            </a>
         </div>
 
-        <!-- Tagline -->
-        <p class="tagline" style="font-size: 10px; color: #555; margin-top: 5px; margin-bottom: 30px;">Tagline #CYBER_EXPLORE #HERIKEYZENLOCKER</p>
+        <a href="https://t.me/Herikeyzenlock_arsenal" class="btn" style="margin-top: 25px;">Ngobrol Santuy Sama Bos</a>
+        <p class="tagline">Tagline #CYBER_EXPLORE #HERIKEYZENLOCKER</p>
 
     </div>
+
+    <script>
+        // ================== 3 ASCII ART (MUTER) ==================
+        const asciiArts = [
+` ⠛⠛⣿⣿⣿⣿⣿⡷⢶⣦⣶⣶⣤⣤⣤⣀⠀⠀⠀
+ ⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀
+ ⠀⠀⠀⠉⠉⠉⠙⠻⣿⣿⠿⠿⠛⠛⠛⠻⣿⣿⣇⠀
+ ⠀⠀⢤⣀⣀⣀⠀⠀⢸⣷⡄⠀⣁⣀⣤⣴⣿⣿⣿⣆
+ ⠀⠀⠀⠀⠹⠏⠀⠀⠀⣿⣧⠀⠹⣿⣿⣿⣿⣿⡿⣿
+ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠿⠇⢀⣼⣿⣿⠛⢯⡿⡟
+ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠦⠴⢿⢿⣿⡿⠷⠀⣿⠀
+ ⠀⠀⠀⠀⠀⠀⠀⠙⣷⣶⣶⣤⣤⣤⣤⣤⣶⣦⠃⠀
+ ⠀⠀⠀⠀⠀⠀⠀⢐⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀
+ ⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀
+ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣿⣿⣿⣿⠟⠁`,
+
+`⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠁  ⠈⠉⠙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟         ⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⡟            ⠈⢻⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⡟     ⢀⣠⣤⣤⣤⣤⣄   ⠹⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⠁    ⠾⣿⣿⣿⣿⠿⠛⠉    ⠘⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡏   ⣤⣶⣤⣉⣿⣿⡯⣀⣴⣿⡗    ⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡇   ⡈  ⠉⣿⣿⣶⡉  ⣀⡀   ⢻⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡇  ⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇   ⢸⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿   ⠉⢉⣽⣿⠿⣿⡿⢻⣯⡍⢁⠄   ⣸⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⡄  ⠐⡀⢉⠉ ⠠ ⢉⣉ ⡜    ⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⠿⠁   ⠘⣤⣭⣟⠛⠛⣉⣁⡜     ⠛⠿⣿⣿⣿
+⡿⠟⠛⠉⠉       ⠈⢻⣿⡀ ⣿⠏         ⠈⠉
+              ⠉⠁ ⠁`,
+
+`⢰⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼
+⠀⢿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⠴⠶⠖⠒⠛⣿⣽⡟⠛⠓⠒⠶⠶⢤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠴⣯⠏
+⠀⠀⢿⣯⣿⠷⣶⣤⡴⣶⣶⣤⠤⠤⣤⣄⡀⠀⣀⡤⠶⠛⠉⠀⠀⠀⠀⠀⠀⠴⠿⣼⠿⠦⠀⠀⠀⠀⠀⠀⠉⠛⠲⢦⣄⣀⣤⣴⠒⣻⣿⣿⢻⣿⣿⣿⠋⣩⣴⠋⠀
+⠀⠀⠀⠙⠿⣦⣼⣟⢷⣷⢹⣿⣌⣿⡟⢺⣿⠛⠻⣄⠀⠀⠀⠀⢀⣠⣤⠤⠖⠒⠒⠛⠒⠒⠒⠦⠤⣤⣀⠀⠀⢀⣤⠖⠛⢿⣇⠐⡾⣷⣿⡟⢚⣿⣷⣿⠶⠋⠁⠀⠀
+⠀⠀⠀⠀⠀⠈⠙⠛⠛⠻⠾⢿⣾⣮⣗⣸⣿⣆⠄⠀⠙⣦⡖⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢉⣷⡟⠀⡀⢨⣽⣿⣽⣶⢿⡿⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠛⠉⠙⠻⢿⣷⣶⡂⣸⡟⠓⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠛⣧⣄⣿⣾⣿⡋⠉⠀⠀⠙⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠟⠁⠀⠀⠀⣠⠾⣿⣿⣿⣿⡁⠀⠈⢳⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠋⠀⠀⣿⣿⣿⣫⣶⠟⢦⡀⠀⠀⣀⠹⣆⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⡼⢿⡷⣾⠀⢀⡞⠁⠀⠹⡄⢻⣿⣿⡆⠀⠘⣿⣦⣤⣀⣀⠀⠀⣀⣀⣤⣶⣿⡯⠀⢀⣾⣿⡿⠋⢀⡞⠀⠀⠙⢆⣀⣿⣻⣯⣷⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⡾⠷⠛⢳⡞⣻⠋⠀⠀⠀⠀⢳⡀⢻⣿⣿⣦⣠⣿⡯⣷⡉⣽⠿⠿⠟⠉⣹⡯⣿⣷⣤⣾⣿⣿⠁⠀⣼⠃⠀⠀⠀⠈⠻⡍⠏⠁⠉⢷⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⡾⠁⠀⠀⠈⡱⠁⠀⠀⠀⠀⠀⠈⢷⠈⣿⣿⣿⠟⣿⣇⡝⣮⡈⠀⠀⠀⣴⡟⠀⢿⡟⢿⣻⣿⣇⠀⣰⠇⠀⠀⠀⠀⠀⠀⠙⡄⠀⠀⠀⢿⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⣼⠇⠀⠀⠀⡼⠃⠀⠀⠀⣀⣀⣠⣤⣼⠿⣿⢿⠃⣰⠋⠈⠁⢻⡙⢶⣴⠟⣹⠃⠀⠀⠱⡄⢹⣿⣟⠲⢿⠤⠤⣤⣤⣀⡀⠀⠀⠸⡆⠀⠀⠈⣧⠀⠀⠀
+⠀⠀⠀⠀⢠⡏⠀⠀⠀⣰⣃⣤⠖⠋⣉⡡⢆⣠⠟⠁⣼⣿⡿⢸⣇⠶⠊⠀⢸⣷⠛⠉⢳⣿⠀⠀⠐⢶⠹⡌⣿⡿⣆⠈⠱⢦⡐⠦⣄⣉⣙⣶⣄⣹⡀⠀⠀⢸⡇⠀⠀
+⠀⠀⠀⠀⣾⠀⠀⢰⣶⣿⣿⣿⡿⢿⣥⣶⣟⣁⣠⣞⣽⠟⡇⢸⣿⡀⣀⡴⠋⢹⡄⠀⣸⣉⣻⣦⣄⣸⣰⡇⣿⢹⣮⣷⣤⣤⣿⠿⠞⣛⣿⣿⣿⣿⡿⠂⠀⠀⢿⠀⠀
+⠀⠀⠀⠀⡟⠀⠀⠀⢹⠋⠳⢿⣿⣷⡶⠦⢭⣽⣾⣿⡟⠰⢷⣘⣿⠁⠿⠋⠉⠙⣿⠉⡿⠉⠉⠉⠏⢩⣿⢠⣟⣐⣿⣿⢷⣾⣷⣒⣩⣿⠿⠟⠉⠀⢱⠀⠀⠀⢸⠀⠀
+⠀⠀⠀⢠⡇⠀⠀⠀⢸⠀⠀⠀⠈⠙⠻⠿⢿⣿⣿⣿⡟⣠⣾⣳⣽⣷⣦⢠⠄⣖⢹⣿⠃⠃⠠⠂⣰⣿⣿⢿⣧⣄⣻⣿⣿⣛⠟⠛⠋⠀⠀⠀⠀⠀⢸⡄⠀⠀⢸⡇⠀
+⠀⠀⠀⢸⡇⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⢀⣸⠿⠋⢻⣿⣿⣿⣿⡽⣽⣾⣿⣦⣬⠞⠏⠀⢤⣼⣿⣿⣿⢱⣿⣿⣿⣿⡆⠈⠙⠲⣤⡀⠀⠀⠀⠀⠀⢸⡇⠀⠀⢸⡇⠀
+⠀⠀⠀⠀⡇⢰⣄⣤⣾⠀⠀⠀⢀⣠⠶⠋⠁⠀⢀⣾⣿⢿⣿⣾⣇⢹⡏⣻⣿⠞⠀⠀⠀⠰⣿⣏⣸⡇⣾⣿⣿⣿⣿⣿⠀⠀⠀⠀⠙⠳⢦⣀⠀⠀⢸⢳⣦⡞⢸⡇⠀
+⠀⠀⠀⠀⣷⡼⣯⡽⢿⣆⣤⣞⣋⣀⣀⣀⣀⣀⣸⣿⣿⣧⠬⠹⣯⣬⣿⠉⠹⣄⠀⠀⠀⣰⠏⠉⣿⢤⣿⠟⠲⣾⣿⣻⣧⣤⣤⣤⡤⠤⠤⠽⠿⢦⡼⠛⣷⠛⢿⠀⠀
+⠀⠀⠀⠀⢻⡄⠘⠃⠀⢿⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣷⣄⠀⢻⣿⠏⢦⠀⠈⠐⠀⠸⡁⠀⡟⠙⣿⠟⠀⣠⣾⣿⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⢠⡇⠀⠙⢀⡿⠀⠀
+⠀⠀⠀⠀⠘⣇⠀⠀⠀⠈⡇⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣷⣄⠿⣄⠈⢿⡆⠀⠀⠀⢴⡿⠀⣠⠟⣠⣾⣿⢿⡽⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⠀⠀⠀⣸⠇⠀⠀
+⠀⠀⠀⠀⠀⢹⡆⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⢿⣶⡈⢦⢸⡇⠀⢠⠀⢸⡇⠐⢁⣼⣿⢿⣯⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⡼⠁⠀⠀⢠⡏⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢶⣿⣿⣳⠀⠀⡇⠀⣼⠀⢸⡇⠀⣜⣿⣹⠶⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⠁⠀⠀⢀⡿⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀⠀⠈⢣⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⣯⡃⢸⡇⠀⢹⠂⠈⡇⠀⣿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⠀⠀⠀⢠⡞⠁⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀⠀⠙⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣽⠷⣼⠃⠀⠀⠀⠀⢷⡰⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⠀⠀⣠⠟⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢷⣄⠀⠀⠀⠀⠙⢦⣀⠀⠀⠀⠀⠀⠀⠀⢿⣴⣿⣦⣀⣠⣀⣤⣿⣧⢾⠆⠀⠀⠀⠀⠀⠀⠀⣠⠶⠃⠀⠀⠀⢀⡼⠋⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⡀⠀⠀⠀⣆⣉⣷⢦⣀⠀⠀⠀⠀⢸⡜⠿⣷⣿⣿⠿⣽⡿⠛⡞⠀⠀⠀⠀⢀⣠⣴⢊⣁⠀⠀⠀⢀⣴⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠦⣄⣠⢿⣩⡷⡄⠈⠙⠓⠤⢤⣀⣙⣦⣈⣻⣦⣾⣁⣠⣞⣁⣀⠤⠴⠚⠋⣀⣿⣻⣧⡀⣀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⠦⣟⡀⠀⠀⠀⠀⠀⠀⠀⠉⠉⢿⡿⠷⣿⢿⡯⠉⠉⠀⠀⠀⠀⠀⠉⠉⣿⡾⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠓⠶⣄⣀⡀⠀⠀⠀⠀⠀⠙⣶⡿⢸⠇⠀⠀⠀⠀⣀⣠⠴⠞⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠛⠒⠒⠲⢾⣟⡥⠿⠒⠒⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿`
+        ];
+
+        let asciiIndex = 0;
+        const asciiBox = document.getElementById('asciiBox');
+
+        function showAscii() {
+            asciiBox.classList.add('fade');
+            setTimeout(() => {
+                asciiBox.textContent = asciiArts[asciiIndex];
+                asciiBox.classList.remove('fade');
+                asciiIndex = (asciiIndex + 1) % asciiArts.length;
+            }, 800);
+        }
+        showAscii();
+        setInterval(showAscii, 5000);
+
+        // Animasi Ngetik di Terminal
+        const text = "uname -a";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById('typing').innerHTML += text.charAt(i);
+                i++; setTimeout(typeWriter, 80);
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // Jam & Tanggal Real-time
+        function showTime() {
+            const now = new Date(); let h = now.getHours();
+            const m = now.getMinutes().toString().padStart(2, '0');
+            const s = now.getSeconds().toString().padStart(2, '0');
+            const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            document.getElementById('clock').textContent = `${h}:${m}:${s} ${ampm}`;
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+        setInterval(showTime, 500); showTime();
+
+        // ================== JUMPScare ==================
+        const jumpscareOverlay = document.getElementById('jumpscare-overlay');
+        let jumpscareTimer = null;
+
+        function openJumpscare() {
+            jumpscareOverlay.classList.add('show');
+            // Auto-back setelah 5 detik
+            jumpscareTimer = setTimeout(() => {
+                closeJumpscare();
+            }, 5000);
+        }
+
+        function closeJumpscare() {
+            jumpscareOverlay.classList.remove('show');
+            if (jumpscareTimer) {
+                clearTimeout(jumpscareTimer);
+                jumpscareTimer = null;
+            }
+        }
+
+        // Jumpscare otomatis SEKALI di detik ke-20
+        setTimeout(() => {
+            if (!jumpscareOverlay.classList.contains('show')) {
+                openJumpscare();
+            }
+        }, 20000);
+    </script>
 
     <!-- Script Matrix Rain -->
     <script>
         const canvas = document.getElementById('matrix');
         const ctx = canvas.getContext('2d');
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
         const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
         const fontSize = 14;
-        const columns = canvas.width / fontSize;
-
-        const drops = [];
-        for (let x = 0; x < columns; x++) {
-            drops[x] = 1; 
-        }
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = [];
+        for (let x = 0; x < columns; x++) { drops[x] = 1; }
 
         function draw() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = '#0F0';
             ctx.font = fontSize + 'px monospace';
-
             for (let i = 0; i < drops.length; i++) {
                 const text = letters.charAt(Math.floor(Math.random() * letters.length));
                 ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) { drops[i] = 0; }
                 drops[i]++;
             }
         }
         setInterval(draw, 33);
-    </script>
-
-    <!-- Script Tombol V1, V2, V3 -->
-    <script>
-        const glitchImg = document.getElementById('glitch-img');
-        const btnV1 = document.getElementById('btn-v1');
-        const btnV2 = document.getElementById('btn-v2');
-        const btnV3 = document.getElementById('btn-v3');
-        const btnBackup = document.getElementById('btn-backup');
-
-        // === LOGIKA TOMBOL V1 (JUMPSCARE ANIME) ===
-        btnV1.addEventListener('click', () => {
-            glitchImg.classList.add('active'); // Munculin gambar
-            document.body.classList.add('shake'); // Efek getar
-            btnBackup.style.display = 'block'; // Munculin tombol backup
-        });
-
-        // === LOGIKA TOMBOL BACKUP (BALIK KE WEB) ===
-        btnBackup.addEventListener('click', () => {
-            glitchImg.classList.remove('active'); // Sembunyiin gambar
-            document.body.classList.remove('shake'); // Ilangin efek getar
-            btnBackup.style.display = 'none'; // Sembunyiin tombol backup
-        });
-
-        // === LOGIKA TOMBOL V2 (REDIRECT KE TELEGRAM LU) ===
-        btnV2.addEventListener('click', () => {
-            // Pesan otomatis yang bakal muncul di chat Telegram lu
-            const pesanTg = encodeURIComponent("Halo Bos Heri, saya dari web Cyber Explore. Mau nanya soal V1...");
-            window.location.href = `https://t.me/Herikeyzenlock_arsenal?text=${pesanTg}`; 
-        });
-
-        // === LOGIKA TOMBOL V3 (REDIRECT KE WHATSAPP LU) ===
-        btnV3.addEventListener('click', () => {
-            // Pesan otomatis yang bakal muncul di chat WhatsApp lu
-            const pesanWa = encodeURIComponent("Halo Bos Heri, saya dari web Cyber Explore. Mau nanya soal V1...");
-            window.location.href = `https://wa.me/6282381374172?text=${pesanWa}`;
-        });
     </script>
 </body>
 </html>
